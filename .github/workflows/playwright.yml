@@ -20,7 +20,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
 
       # Install dependencies
       - name: Install dependencies
@@ -59,6 +59,10 @@ jobs:
           ls -la allure-results || echo "No allure-results found"
           echo "===== ALLURE REPORT ====="
           ls -la allure-report || echo "No allure-report found"
+      # Create empty allure-report if it doesn't exist
+      - name: Create allure-report directory if missing
+        if: always()
+        run: mkdir -p allure-report
 
       # Upload report as artifact
       - name: Upload Allure Report
